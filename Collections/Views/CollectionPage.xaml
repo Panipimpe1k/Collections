@@ -1,0 +1,46 @@
+<ContentPage
+    x:Class="Collections.Views.CollectionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Kolekcja">
+
+    <VerticalStackLayout Padding="15" Spacing="10">
+
+        <Label Text="{Binding Name}"
+               FontSize="22"
+               HorizontalOptions="Center"/>
+
+        <CollectionView x:Name="ItemsView"
+                        SelectionMode="Single"
+                        SelectionChanged="OnItemSelected">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5">
+                        <HorizontalStackLayout>
+                            <Label Text="{Binding Name}"
+                                   FontSize="18"
+                                   HorizontalOptions="StartAndExpand"/>
+                            <Label Text="{Binding Quantity}"
+                                   FontSize="18"/>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Button Text="Dodaj element"
+                Clicked="OnAddItem"/>
+
+        <Button Text="Zmień nazwę kolekcji"
+                Clicked="OnRenameCollection"/>
+
+        <Button Text="Usuń kolekcję"
+                BackgroundColor="Red"
+                TextColor="White"
+                Clicked="OnDeleteCollection"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>
