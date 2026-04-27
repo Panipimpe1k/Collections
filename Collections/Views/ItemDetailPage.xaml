@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:Collections.Converters"
+             x:Class="Collections.Views.ItemDetailPage"
+             BackgroundColor="{StaticResource PageBackground}"
+             Title="Szczegóły">
+
+    <ContentPage.Resources>
+        <conv:StatusToColorConverter x:Key="StatusToColor"/>
+        <conv:StatusToLabelConverter x:Key="StatusToLabel"/>
+        <conv:ConditionToColorConverter x:Key="ConditionToColor"/>
+        <conv:ConditionToLabelConverter x:Key="ConditionToLabel"/>
+        <conv:HasImageConverter x:Key="HasImage"/>
+        <conv:NoImageConverter x:Key="NoImage"/>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Zdjecie -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource BorderColor}"
+                    HeightRequest="200">
+                <Grid>
+                    <Image x:Name="ItemImage"
+                           Aspect="AspectFill"
+                           IsVisible="{Binding ImagePath, Converter={StaticResource HasImage}}"
+                           HeightRequest="200"/>
+                    <VerticalStackLayout IsVisible="{Binding ImagePath, Converter={StaticResource NoImage}}"
+                                         VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
+                        <Label Text="🖼️" FontSize="48" HorizontalOptions="Center"/>
+                        <Label Text="Brak zdjęcia" FontSize="13"
+                               TextColor="{StaticResource SecondaryText}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Button Text="📷 Zmień zdjęcie"
+                            Clicked="OnChangeImageClicked"
+                            Style="{StaticResource SecondaryButton}"
+                            VerticalOptions="End" HorizontalOptions="End"
+                            Margin="8" FontSize="12"/>
+                </Grid>
+            </Border>
+
+            <!-- Nazwa -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource BorderColor}"
+                    Padding="14">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Nazwa" FontSize="12" TextColor="{StaticResource SecondaryText}"/>
+                    <Entry x:Name="NameEntry"
+                           Placeholder="Nazwa przedmiotu"
+                           FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryText}"
+                           BackgroundColor="Transparent"
+                           PlaceholderColor="{StaticResource SecondaryText}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Ilosc i cena -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Border Grid.Column="0"
+                        BackgroundColor="{StaticResource CardBackground}"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="{StaticResource BorderColor}"
+                        Padding="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Ilość" FontSize="12" TextColor="{StaticResource SecondaryText}"/>
+                        <Entry x:Name="QuantityEntry"
+                               Keyboard="Numeric" Placeholder="1"
+                               FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryText}"
+                               BackgroundColor="Transparent"/>
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1"
+                        BackgroundColor="{StaticResource CardBackground}"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="{StaticResource BorderColor}"
+                        Padding="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Cena (zł)" FontSize="12" TextColor="{StaticResource SecondaryText}"/>
+                        <Entry x:Name="PriceEntry"
+                               Keyboard="Numeric" Placeholder="0.00"
+                               FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource AccentGreen}"
+                               BackgroundColor="Transparent"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Stan fizyczny -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource BorderColor}"
+                    Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Stan" FontSize="12" TextColor="{StaticResource SecondaryText}"/>
+                    <Picker x:Name="ConditionPicker"
+                            TextColor="{StaticResource PrimaryText}"
+                            BackgroundColor="Transparent"
+                            SelectedIndexChanged="OnConditionChanged">
+                        <Picker.Items>
+                            <x:String>Idealny</x:String>
+                            <x:String>Średni</x:String>
+                            <x:String>Zły</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <BoxView x:Name="ConditionColorBar"
+                             HeightRequest="4" CornerRadius="2"
+                             BackgroundColor="{StaticResource AccentGreen}"
+                             HorizontalOptions="Fill"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Status handlowy -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource BorderColor}"
+                    Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Status" FontSize="12" TextColor="{StaticResource SecondaryText}"/>
+                    <Picker x:Name="StatusPicker"
+                            TextColor="{StaticResource PrimaryText}"
+                            BackgroundColor="Transparent"
+                            SelectedIndexChanged="OnStatusChanged">
+                        <Picker.Items>
+                            <x:String>Posiadam</x:String>
+                            <x:String>Na sprzedaż</x:String>
+                            <x:String>Sprzedany</x:String>
+                            <x:String>Chcę kupić</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <BoxView x:Name="StatusColorBar"
+                             HeightRequest="4" CornerRadius="2"
+                             BackgroundColor="{StaticResource AccentTeal}"
+                             HorizontalOptions="Fill"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Ocena -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource BorderColor}"
+                    Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Ocena" FontSize="12" TextColor="{StaticResource SecondaryText}"/>
+                        <Label x:Name="RatingValueLabel" Grid.Column="1"
+                               Text="5/10" FontSize="14" FontAttributes="Bold"
+                               TextColor="{StaticResource AccentOrange}"/>
+                    </Grid>
+                    <Slider x:Name="RatingSlider"
+                            Minimum="1" Maximum="10" Value="5"
+                            MinimumTrackColor="{StaticResource AccentOrange}"
+                            MaximumTrackColor="{StaticResource BorderColor}"
+                            ThumbColor="{StaticResource AccentOrange}"
+                            ValueChanged="OnRatingChanged"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Komentarz -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource BorderColor}"
+                    Padding="14">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Komentarz" FontSize="12" TextColor="{StaticResource SecondaryText}"/>
+                    <Editor x:Name="CommentEditor"
+                            Placeholder="Dodaj komentarz..."
+                            HeightRequest="80" FontSize="14"
+                            TextColor="{StaticResource PrimaryText}"
+                            BackgroundColor="Transparent"
+                            PlaceholderColor="{StaticResource SecondaryText}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="💾 Zapisz zmiany"
+                    Clicked="OnSaveClicked"
+                    Style="{StaticResource PrimaryButton}"/>
+
+            <Button Text="🗑️ Usuń przedmiot"
+                    Clicked="OnDeleteClicked"
+                    Style="{StaticResource DangerButton}"/>
+
+            <BoxView HeightRequest="20" Color="Transparent"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

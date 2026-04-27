@@ -1,30 +1,143 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Collections.Views.MainPage">
+             x:Class="Collections.Views.MainPage"
+             Title="Collections"
+             BackgroundColor="{StaticResource PageBackground}">
 
-    <VerticalStackLayout Padding="20">
+    <Shell.TitleView>
+        <Label Text="📦 Collections"
+               FontFamily="Bold"
+               FontSize="20"
+               TextColor="{StaticResource PrimaryText}"
+               VerticalOptions="Center"
+               Margin="4,0,0,0"/>
+    </Shell.TitleView>
 
-        <Label Text="Moje Kolekcje"
-           FontSize="24"
-           HorizontalOptions="Center"/>
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16">
 
-        <CollectionView x:Name="CollectionsView"
-                    SelectionMode="Single"
-                    SelectionChanged="OnCollectionSelected">
+        <!-- Header stats -->
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource CardBackground}"
+                StrokeShape="RoundRectangle 12"
+                Stroke="{StaticResource BorderColor}"
+                Padding="16,12"
+                Margin="0,0,0,16">
+            <Grid ColumnDefinitions="*,*,*">
+                <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                    <Label x:Name="TotalCollectionsLabel"
+                           Text="0"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource AccentOrange}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Kolekcje"
+                           FontSize="12"
+                           TextColor="{StaticResource SecondaryText}"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                    <Label x:Name="TotalItemsLabel"
+                           Text="0"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource AccentTeal}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Przedmioty"
+                           FontSize="12"
+                           TextColor="{StaticResource SecondaryText}"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                    <Label x:Name="TotalValueLabel"
+                           Text="0 zł"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource AccentGreen}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Wartość"
+                           FontSize="12"
+                           TextColor="{StaticResource SecondaryText}"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Lista kolekcji -->
+        <CollectionView x:Name="CollectionsListView"
+                        Grid.Row="1"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12" Margin="0,60,0,0">
+                    <Label Text="📭" FontSize="64" HorizontalOptions="Center"/>
+                    <Label Text="Brak kolekcji"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryText}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Dodaj pierwszą kolekcję klikając przycisk poniżej"
+                           FontSize="14"
+                           TextColor="{StaticResource SecondaryText}"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame Margin="5">
-                        <Label Text="{Binding Name}"
-                           FontSize="18"/>
-                    </Frame>
+                    <SwipeView Margin="0,0,0,10">
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Usuń"
+                                           BackgroundColor="{StaticResource DangerColor}"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCollectionCommand}"
+                                           CommandParameter="{Binding .}"/>
+                                <SwipeItem Text="Zmień nazwę"
+                                           BackgroundColor="{StaticResource AccentOrange}"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RenameCollectionCommand}"
+                                           CommandParameter="{Binding .}"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border BackgroundColor="{StaticResource CardBackground}"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="{StaticResource BorderColor}"
+                                Padding="16">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="17" FontAttributes="Bold"
+                                           TextColor="{StaticResource PrimaryText}"/>
+                                    <HorizontalStackLayout Spacing="12">
+                                        <Label Text="{Binding TotalItems, StringFormat='📦 {0} szt.'}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource SecondaryText}"/>
+                                        <Label Text="{Binding TotalValue, StringFormat='💰 {0:N2} zł'}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource AccentGreen}"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="›"
+                                       FontSize="24"
+                                       TextColor="{StaticResource SecondaryText}"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenCollectionCommand}"
+                                    CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </SwipeView>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Button Text="Dodaj kolekcję"
-            Clicked="OnAddCollection"/>
-
-    </VerticalStackLayout>
-
+        <!-- Przycisk dodaj -->
+        <Button Grid.Row="2"
+                Text="+ Dodaj kolekcję"
+                Command="{Binding AddCollectionCommand}"
+                Style="{StaticResource PrimaryButton}"
+                Margin="0,12,0,0"/>
+    </Grid>
 </ContentPage>

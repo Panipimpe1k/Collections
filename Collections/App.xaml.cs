@@ -1,13 +1,15 @@
-﻿using Collections.Views;
-
-namespace Collections;
-
-public partial class App : Application
+﻿namespace Collections
 {
-    public App()
+    public partial class App : Application
     {
-        InitializeComponent();
-
-        MainPage = new NavigationPage(new MainPage());
+        public App()
+        {
+            InitializeComponent();
+            MainPage = new NavigationPage(new Views.MainPage())
+            {
+                BarBackgroundColor = Color.FromArgb("#FFFFFF"),
+                BarTextColor = Color.FromArgb("#2C3E50")
+            };
+        }
     }
 }
